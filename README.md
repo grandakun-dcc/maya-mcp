@@ -101,6 +101,7 @@ Installed package:
 ```toml
 [mcp_servers.maya]
 command = "maya-mcp"
+env = { PYTHONUTF8 = "1", PYTHONIOENCODING = "utf-8" }
 ```
 
 Source checkout or Windows-friendly setup:
@@ -109,10 +110,14 @@ Source checkout or Windows-friendly setup:
 [mcp_servers.maya]
 command = "py"
 args = ["-m", "maya_mcp.server"]
-env = { PYTHONPATH = "src" }
+env = { PYTHONPATH = "src", PYTHONUTF8 = "1", PYTHONIOENCODING = "utf-8" }
 ```
 
-Use the `PYTHONPATH` line only when running from a source checkout.
+Set `PYTHONPATH` only when running from a source checkout.
+Keep `PYTHONUTF8` and `PYTHONIOENCODING` in both configurations. On Windows,
+they prevent startup output from using a legacy code page that can cause an
+MCP client to close the connection during initialization. Merge these values
+into the existing server environment, then reload the MCP client.
 Use `python` instead of `py` on platforms that do not provide the Windows launcher.
 
 #### Claude Code
@@ -127,7 +132,11 @@ Installed package:
   "mcpServers": {
     "maya": {
       "command": "maya-mcp",
-      "args": []
+      "args": [],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONIOENCODING": "utf-8"
+      }
     }
   }
 }
@@ -142,7 +151,9 @@ Source checkout or Windows-friendly setup:
       "command": "py",
       "args": ["-m", "maya_mcp.server"],
       "env": {
-        "PYTHONPATH": "src"
+        "PYTHONPATH": "src",
+        "PYTHONUTF8": "1",
+        "PYTHONIOENCODING": "utf-8"
       }
     }
   }
@@ -179,7 +190,11 @@ VS Code uses `.vscode/mcp.json` with a `servers` object.
   "servers": {
     "maya": {
       "type": "stdio",
-      "command": "maya-mcp"
+      "command": "maya-mcp",
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONIOENCODING": "utf-8"
+      }
     }
   }
 }
@@ -194,7 +209,11 @@ Some clients use a generic `mcpServers` object:
   "mcpServers": {
     "maya": {
       "command": "maya-mcp",
-      "args": []
+      "args": [],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONIOENCODING": "utf-8"
+      }
     }
   }
 }

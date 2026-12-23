@@ -25,13 +25,16 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[docs]"
       - run: mkdocs build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.repository == 'GimbalGoats/GG_MayaMCP' || vars.PUBLISH_FORK_DOCS == 'true'
+        uses: actions/configure-pages@v5
+      - if: github.repository == 'GimbalGoats/GG_MayaMCP' || vars.PUBLISH_FORK_DOCS == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
     name: Deploy Docs
+    if: github.repository == 'GimbalGoats/GG_MayaMCP' || vars.PUBLISH_FORK_DOCS == 'true'
     needs: build
     runs-on: ubuntu-latest
     environment:
